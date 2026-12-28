@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "clean": "node -e \"require('fs').rmSync('./pypackages', { recursive: true, force: true })\"",
-    "build": "npm run clean && python3 -m pip install --upgrade --target ./pypackages --requirement requirements.txt",
-    "build:win": "npm run clean && python -m pip install --upgrade --target ./pypackages --requirement requirements.txt"
+    "build": "npm run clean && python3 -m pip install --no-cache-dir --force-reinstall --only-binary=:all: --upgrade --target ./pypackages --requirement requirements.txt",
+    "build:win": "npm run clean && python -m pip install --no-cache-dir --force-reinstall --only-binary=:all: --upgrade --target ./pypackages --requirement requirements.txt"
   }
 }
