@@ -5,6 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "build": "python3 -m pip install --break-system-packages -t ./pypackages -r requirements.txt"
+    "clean": "node -e \"require('fs').rmSync('./pypackages', { recursive: true, force: true })\"",
+    "build": "npm run clean && python3 -m pip install --upgrade --target ./pypackages --requirement requirements.txt",
+    "build:win": "npm run clean && python -m pip install --upgrade --target ./pypackages --requirement requirements.txt"
   }
 }
